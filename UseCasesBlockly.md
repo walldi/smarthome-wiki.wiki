@@ -5,7 +5,7 @@
 
 Bei Änderung auf einem KNX Item eine eMail senden:
 
-![mail_on_item_change](https://github.com/walldi/smarthome-wiki/wiki/UseCasesBlockly/images/mail_on_item_change.PNG)
+![mail_on_item_change](https://github.com/walldi/smarthome-wiki/raw/master/images/mail_on_item_change.PNG)
 
 ---
 ## Max2612 14.09.2016: [Verständnisproblem bei sunset/sunrise](https://knx-user-forum.de/forum/supportforen/smarthome-py/988158-verständnisproblem-bei-sunset-sunrise#post988158)
