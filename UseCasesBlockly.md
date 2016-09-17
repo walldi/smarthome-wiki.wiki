@@ -7,6 +7,20 @@ Bei Änderung auf einem KNX Item eine eMail senden:
 
 ![mail_on_item_change](https://github.com/walldi/smarthome-wiki/raw/master/images/mail_on_item_change.PNG)
 
+    nachricht = None
+    wert = None
+     
+     
+    #?#trigger_id:watchitem = i2bool
+    """
+    über das Mail-Plugin eine eMail an einen Empfänger versenden, wenn eine bestimmte KNX-Gruppenandresse eine 1 erhält.
+    """
+    if (logic.name == 'blockly_runner_trigger_id') and True:
+      wert = sh.return_item("i2bool")()
+      if wert == 1:
+        nachricht = str('Mein Item I2Bool hat sich geändert :') + str(wert)
+        if sh.mail: sh.mail("mail@smarthome.py", "Nachricht von SmartHome", nachricht)
+
 ---
 ## Max2612 14.09.2016: [Verständnisproblem bei sunset/sunrise](https://knx-user-forum.de/forum/supportforen/smarthome-py/988158-verständnisproblem-bei-sunset-sunrise#post988158)
 
