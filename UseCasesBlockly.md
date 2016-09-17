@@ -27,7 +27,7 @@ Bei Änderung auf einem KNX Item eine eMail senden:
 ich möchte in einer Logik 3 Zeiten unterscheiden. 
  1. Sonnenaufgang
  2. Sonnenuntergang
- 3. Sonnenuntergang+6
+ 3. Sonnenaufgang - 6min
 
 ![on_sunrise_sunset](https://github.com/walldi/smarthome-wiki/raw/master/images/on_sunrise_sunset.PNG)
 
