@@ -29,6 +29,41 @@ ich möchte in einer Logik 3 Zeiten unterscheiden.
  2. Sonnenuntergang
  3. Sonnenuntergang+6
 
+![on_sunrise_sunset](https://github.com/walldi/smarthome-wiki/raw/master/images/on_sunrise_sunset.PNG)
+
+    w = None
+     
+    """Describe this function...
+    """
+    def beiSonnenaufgang():
+      global w
+      logger.info('die Sonne geht auf')
+     
+    """Describe this function...
+    """
+    def beiSonnenuntergang():
+      global w
+      logger.info('die Sonne geht unter')
+     
+    """Describe this function...
+    """
+    def vor_Sonnenaufgang():
+      global w
+      logger.info('der tag bricht an....')
+      
+     
+    #?#trigger_id2:crontab = sunrise-0 = trigger_id2
+    if (logic.name == 'blockly_runner_trigger_id2') and True:
+      beiSonnenaufgang()
+     
+    #?#trigger_id3:crontab = sunset-0 = trigger_id3
+    if (logic.name == 'blockly_runner_trigger_id3') and True:
+      beiSonnenuntergang()
+     
+    #?#trigger_id4:crontab = sunrise-6 = trigger_id4
+    if (logic.name == 'blockly_runner_trigger_id4') and True:
+      vor_Sonnenaufgang()
+
 ---
 ## pino 25.08.2016: [Items ad wandler mcp3008](https://knx-user-forum.de/forum/supportforen/smarthome-py/980833-items-ad-wandler-mcp3008#post980833)
 
