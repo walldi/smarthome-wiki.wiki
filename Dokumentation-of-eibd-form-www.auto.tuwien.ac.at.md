@@ -143,15 +143,55 @@ the default value is used. Note that any character following the -S is interpret
 IP address (or DNS name). The supported service protocols are enabled using other
 options (e.g. pass the parameter -TRDS to eibd to enable all functions).
 The options are:
--D, {Discovery enable the EIBnet/IP server to answer discovery and description requests(
+
+`-D, --Discovery` enable the EIBnet/IP server to answer discovery and description requests(
 SEARCH, DESCRIPTION).
--R, {Routing enable EIBnet/IP Routing in the EIBnet/IP server
--S, {Server[=ip[:port]] starts the EIBnet/IP server part
--T, {Tunnelling enable EIBnet/IP Tunneling in the EIBnet/IP server
+
+`-R, --Routing` enable EIBnet/IP Routing in the EIBnet/IP server
+
+`-S, --Server[=ip[:port]]` starts the EIBnet/IP server part
+
+`-T, --Tunnelling` enable EIBnet/IP Tunneling in the EIBnet/IP server
+
 Enabling this server prohibits the normal bus monitor mode (vBusmonitor is still
 working). All other eibd functions are not aected. Eibd does not provide the ability to
 use lter tables for routing. This means that telegram loops can easily occur when it is
 used in parallel with another EIBnet/IP router on the same line.
 The EIBnet/IP server front end of eibd performs a kind of network address translation
 on individual addresses. In outgoing frames, 0.0.0 is replaced with the individual address
-of the bus access device. Likewise, incoming frames with the individual address of the
+of the bus access device. Likewise, incoming frames with the individual address of the bus access device as destination have this destination address replaced with 0.0.0.8 Also,
+0.0.0 is returned as the KNX individual address assigned to the Tunnelling connection
+in the connection response data block.
+Source addresses other than 0.0.0 can be used for outgoing frames, but incoming
+frames addressed to individual addresses other than that of the bus access device are
+suppressed.9 Therefore, 0.0.0 should be used as the local individual address by eibd-
+EIBnet/IP client applications. Tunneling clients which use the address returned in the
+connection response will do so automatically.
+
+### 10.2.6. Example programs
+
+If eibd is started as described above, use local:/tmp/eib as URL.
+The following useful example programs are installed:
+
+* busmonitor1 Decoding bus monitor
+* busmonitor2 Raw bus monitor
+* vbusmonitor1 Decoding vBusmonitor10
+* vbusmonitor2 Raw vBusmonitor
+* progmodeon Turn programming mode of a device on
+* progmodeo Turn programming mode of a device o
+* progmodestatus Return the state of the programming mode ag
+* progmodetoggle Toggle programming mode of a device
+* readindividual List all devices in programming mode
+* writeaddress Write an individual address to a device in programming mode
+* groupwrite Send a group write telegram to a group address (for values with more than 6 bit width)
+* groupswrite Send a group write telegram to a group address (for values with less than 6 bit width)
+* groupresponse Send a GroupValue Response response message to a group address (for values with more than 6 bit width)
+
+
+***
+
+8For outgoing frames, this translation is consistent with [KNX] AN033, 2.5.3.3 (cEMI L Data.req).
+Applying this concept to incoming frames is an extension to the KNX specication.
+9Note that this restriction, which is due to the limitations of the bus access devices and/or drivers
+used, signicantly limits the use of the Routing protocol with eibd.
+10for receving in programs, you should normally use groupsocketlisten
