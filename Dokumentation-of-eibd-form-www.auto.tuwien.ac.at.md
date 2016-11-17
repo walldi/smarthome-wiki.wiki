@@ -1,8 +1,11 @@
 # [Dokumentation eibd](https://www.auto.tuwien.ac.at/~mkoegler/eib/sdkdoc-0.0.5.pdf) 
 
 > `Copyright`
+>
 > `BCU SDK Documentation`
+>
 > `Copyright (C) 2005-2008 Martin Kogler <mkoegler@auto.tuwien.ac.at>`
+>
 > `You can redistribute and/or modify this document under the terms of the GNU General`
 > `Public License as published by the Free Software Foundation; either version 2 of`
 > `the License, or (at your option) any later version.`
@@ -10,6 +13,7 @@
 > `WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS`
 > `FOR A PARTICULAR PURPOSE. See the GNU General Public License for`
 > `more details.`
+
 
 ## 10.2.1. Command line interface
 
