@@ -75,9 +75,13 @@ You should have a block of free addresses on your KNX bus which knxd can assign 
 
 
 Run `knxd --help` to get a complete list of available options and drivers.
+
 **DO NOT** use the following options:
+
 ` -i`           -- /lib/systemd/system/knxd.socket does this for us
+
 ` -u /run/knx`  -- likewise
+
 ` -d`           -- /lib/systemd/system/knxd.service expects knxd to run in the foreground
 
 
