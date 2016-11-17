@@ -45,9 +45,9 @@ Port 6720 ein zweites mal gebunden?
 
 
 ***
+***
 
-
-# configuration for sysemd knxd.service
+# configuration file, when using knxd.service via sysemd
 
 > /etc/knxd.conf
 > This file is ignored when NOT using systemd: edit /etc/default/knxd instead 
