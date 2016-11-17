@@ -241,36 +241,40 @@ All connection oriented management programs (i.e. programs with a m as prefix in
 
 * read memory 0x100 (16 bytes) on 1.3.1
 
-    mread local:/tmp/eib 1.3.1 100 16
+`mread local:/tmp/eib 1.3.1 100 16`
 
 * write 0x11 0x12 to 0x105 on 1.3.1
 
-    mwrite local:/tmp/eib 1.3.1 105 11 12
+`mwrite local:/tmp/eib 1.3.1 105 11 12`
 
 
 ### 10.2.8. eibd utilities
 
 The following helper programs are distributed with eibd:
 
+
 * `eibnetsearch` 
 
 discovers all EIBnet/IP server listening on a particular multicast address. For the default address, pass only -- as parameter. A list of all EIBnet/IP servers that answered the search request, together with their IP addresses and ports will be returned.
-
 If an EIBnet/IP server supports service type 4, it supports the EIBnet/IP Tunneling mode of eibd. If an EIBnet/IP server supports service type 5, it supports the EIBnet/IP Routing mode of eibd. The returned multicast address can be used
 to construct a EIBnet/IP Routing URL, the returned individual IP address to construct a EIBnet/IP Tunneling URL.
+
 
 * `eibnetdescribe` 
 
 expects the IP address of a IP router and returns its capabilities (similar to eibnetsearch, but only for a specific device).
 
+
 * `findknxusb` 
 
 lists the addresses of the available KNX USB interfaces.
+
 
 * `bcuaddrtab` 
 
 expects a URL of a BCU back end (FT1.2, USB or BCU 1) and Displays the address table size of the interface BCU. Using the `--w` parameter, it can bechanged to an other value.
 If a BCU is used as EIB bus interface, this value should be changed to 0 to allow all incoming group telegrams to be received by eibd. While this setting is changed, the application program will not work. The original value must be restored to make it work again.
+
 
 * `bcuread` 
 
