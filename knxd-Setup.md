@@ -98,7 +98,7 @@ If you experience any problems, pass -t1023 as option, which will print all Debu
 
 These options are only valid for specic backends to work around some bugs or to enable a special behaviour:
 
-`--no-tunnel-client-queuing` do not assume KNXnet/IP Tunneling bus interface can handle parallel cEMI requests (ipt backend)
+`--no-tunnel-client-queuing` _do not assume KNXnet/IP Tunneling bus interface can handle parallel cEMI requests (ipt backend)_
 
 `--tpuarts-ack-all-Group` tpuarts backend should generate L2 acks for all group telegrams
 
