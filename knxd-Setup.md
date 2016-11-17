@@ -110,4 +110,54 @@ These options are only valid for specic backends to work around some bugs or to
 
 The only special privileges, which eibd needs, are access to the bus interface. For the BCU 1, you only need to grant read and write access on the device node (/dev/eibX ) to the user running eibd. For all other eibd backends based on the serial driver, you need to grant only read and write access on /dev/ttySx. The EIBnet/IP backends require no privilege. The USB backend requires read and write access to the le representing the device in usbfs (normaly mounted at /proc/bus/usb).
 
+### 10.2.2. EIBnet/IP Tunneling via NAT
 
+EIBnet/IP has no security features, so it's easy to spoof trac. If you are transmitting EIBnet/IP trace through an untrusted network like the Internet, anyone in this Network can access your EIB installation, even in the case of IP address lters. The only secure way to access a remote EIB installation via EIBnet/IP is to setup a VPN, e.g. with
+OpenVPN.
+EIBD supports connecting to a EIBnet/IP Tunneling server via some NAT devices. The following section covers a setup with NAT devices in front of the server and client. If your setup is missing one, remove it from the picture and assume the internal IP address (and port) are the same as the external IP address (and port) (see Figure 10.1).
+On site A, you have an EIBnet/IP Tunneling server [EIBnet/IP interface, EIBnet/IP server of EIBD] with IP address IA, which is behind a NAT device NA with the public IP address EA. You assign PA as the port on the public interface (default: 3671).
+On site B, you have EIBD running as EIBnet/IP Tunneling client on a computer with IP address IB, which is behind a NAT device NB with the public IP address EB. You assign PB as the port on the public interface (default: 3672).
+NA must be congured to forward UDP trac from IA:3671 to EA:PA and back.
+NB must be congured to forward UDP trac from IB:PB to EB:PB and back.
+As url for EIBD, you use: ipt:EA:PA:PB:EB:PA
+If you want to use the NAT support described in the KNXnet/IP specication (the same as implemented in the ETS), use iptn:interface IP.
+
+### 10.2.3. USB backend
+USB devices have no xed name. The command ndknxusb lists the addresses and
+endpoints of all USB devices connected which match the interface properties of a KNX
+USB interface (HID device class with 64 byte interrupt endpoints for input and output).
+If the access rights for the current user are correct, the manufacturer and product name
+are printed, else Unreadable. If the name can not be displayed, it does not make sense
+161
+10. Usage/Examples
+to run eibd on this interface, as communication with the device is not possible for the
+current user6.
+Its output is one or more lines like the following:
+device 4:17:1:0 (<Unreadable>:<Unreadable>)
+The rst part is the bus number, the second the device number. Beware that this list
+may contain devices which are not KNX interfaces. Please use the product name to
+verify that the correct device is used by eibd. If eibd interacts with another USB device,
+it could harm the device.
+The address of an USB device consists of four parts separated by colons. This address
+is passed with the prex usb: as URL to eibd. The last parts can be omitted if only one
+device matches the specied rst parts. Otherwise, eibd will randomly select one of the
+matching devices. If only one device is found at all, the address can be left empty.
+10.2.4. Group Cache
+Eibd has an optional module to cache the last value sent to a group address. Enabling
+this function disables bus monitor mode (standard bus monitor only, vbusmonitor is not
+aected). Only A GroupValue Response or A GroupValue Write telegrams are cached,
+others are ignored. It it the responsibility of the application to ensure that caching is
+used only for group communication which is for this purpose (i.e., telegrams representing
+application states rather than commands).
+It has one option:
+-c, {GroupCache enable caching of group communication network state
+To use it, eibd must be compiled with the {enable-groupcache option. Then, the group
+cache can be enabled either with the -c option or over the eibd network protocol.
+The group cache has the following functions (eibd client library function, eibd example
+program name):
+EIB Cache Enable, groupcacheenable Enable the group cache, if not already enabled.
+This operations fails if a busmonitor is currently active.
+EIB Cache Disable, groupcachedisable Disable and clear the group cache.
+EIB Cache Clear, groupcacheclear Clear all cached data
+EIB Cache Remove, groupcacheremove Clear cached data for a specic group address
+EIB Cache Read, groupcacheread Return the last telegram for a specic group address
