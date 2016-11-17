@@ -49,6 +49,8 @@ Port 6720 ein zweites mal gebunden?
 
 # configuration for sysemd knxd.service
 
+> This file is ignored when NOT using systemd: edit /etc/default/knxd instead 
+
 `XKNXD_OPTS="-u /tmp/eib -b ip:"`
 
 The default options are `-u /tmp/eib -b ip:` which tell knxd to route between all of 
