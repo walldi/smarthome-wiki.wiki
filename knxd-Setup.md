@@ -51,8 +51,14 @@ Port 6720 ein zweites mal gebunden?
 
 `XKNXD_OPTS="-u /tmp/eib -b ip:"`
 
-The default options are `-u /tmp/eib -b ip:` which tell knxd to route between all of /tmp/eib (legacy socket (-u)) multicast client (-b ip:). 
-The knxd.socket file also tells knxd to listen to /run/eib (socket activation via systemd) TCP port 6720 (socket activation via systemd)
+The default options are `-u /tmp/eib -b ip:` which tell knxd to route between all of 
+* /tmp/eib (legacy socket (-u)) 
+* multicast client (-b ip:). 
+
+The knxd.socket file also tells knxd to listen to 
+* /run/eib (socket activation via systemd) 
+* TCP port 6720 (socket activation via systemd)
+
 
 **DO NOT** use `"-u" / "-u /run/knx" or "-i" / "-i 6720"` here. Systemd already does that on behalf of knxd, via 'knx.socket'.
 
