@@ -94,7 +94,8 @@ Run `knxd --help` to get a complete list of available options and drivers.
 ` -d`           -- /lib/systemd/system/knxd.service expects knxd to run in the foreground
 
 
-## udev rule file for KNX USB hid devices
+
+### [dev rule file for KNX USB hid devices] (https://github.com/knxd/knxd/blob/master/contrib/udev/knxd.rules)
 
 This is a rule file to be put into `/etc/udev/rules.d`. Depending on your 
 distribution you can choose a numeric prefix to control the priority of the 
