@@ -1,10 +1,21 @@
 mehrere Methoden, Logiken zu programmieren
 ================================================
 
-item eval/eval trigger  <->  blockly Logikeditor <-> Python Logik <-> Plugin
-----------------------------------------------------------------------------
+item eval/eval trigger  
+  innerhalb der Item-Definition
+Scenes
+  Szenen innerhalb spezieller Konfigurationsdateien speichern
+autoblind Plugin
+  finite-state-machine (originär für Rolladen Automatiken) innerhalb der Item-Definition beschreiben 
+BLOCKPY Logikeditor 
+  grafischer editor
+Python Logik
+  nativ Logiken in Python programmieren, die auf sh Items zugreifen 
+Plugins
+  Eigenschaften von Items an externe Systeme koppeln (KNX, Visu, Sonos, o.ä), die sh-API erweitern, etc.
 
-Übersicht:
+
+**Übersicht:**
 
 
 +------------+-------------------------+---------+---------------------+--------------+--------+
