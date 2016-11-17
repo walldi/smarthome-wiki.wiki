@@ -193,19 +193,19 @@ The following useful example programs are installed:
 * grouplisten Displays all received frames with a particular (destination) group address.
 * groupsocketlisten Displays all received frames for all (destination) group address.
 * mmaskver Read the mask version of a device
-* mpropscan Return a list of all properties of a device
-* mpropdesc Return information about a property
-* mpeitype Return the current PEI type of a device
-* madcread Read an ADC channel
-* mread Read program memory of a device
-* mwrite Write program memory of a device
-* mpropwrite Write a property of a device
-* mpropread Read a property of a device
-* msetkey Set key for an access level
-* mprogmodeon Turn programming mode of a device on
-* mprogmodeo Turn programming mode of a device off
-* mprogmodestatus Return the state of the programming mode flag
-* mprogmodetoggle Toggle programming mode of a device
+* `mpropscan` Return a list of all properties of a device
+* `mpropdesc` Return information about a property
+* `mpeitype` Return the current PEI type of a device
+* `madcread` Read an ADC channel
+* `mread` Read program memory of a device
+* `mwrite` Write program memory of a device
+* `mpropwrite` Write a property of a device
+* `mpropread` Read a property of a device
+* `msetkey` Set key for an access level
+* `mprogmodeon` Turn programming mode of a device on
+* `mprogmodeoff` Turn programming mode of a device off
+* `mprogmodestatus` Return the state of the programming mode flag
+* `mprogmodetoggle` Toggle programming mode of a device
 
 All connection oriented management programs (i.e. programs with a m as prefix in the name) accept a optional key which will be used for authentication before the respective management procedure is executed. This key is passed as `-k KEY` before the URL of the eibd connection.
 
