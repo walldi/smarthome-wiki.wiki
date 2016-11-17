@@ -189,25 +189,25 @@ If eibd is started as described above, use local: `/tmp/eib` as URL.
 
 The following useful example programs are installed:
 
-* busmonitor1 Decoding bus monitor
-* busmonitor2 Raw bus monitor
-* vbusmonitor1 Decoding vBusmonitor10
-* vbusmonitor2 Raw vBusmonitor
-* progmodeon Turn programming mode of a device on
-* progmodeo Turn programming mode of a device off
-* progmodestatus Return the state of the programming mode flag
-* progmodetoggle Toggle programming mode of a device
-* readindividual List all devices in programming mode
-* writeaddress Write an individual address to a device in programming mode
-* groupwrite Send a group write telegram to a group address (for values with more than 6 bit width)
-* groupswrite Send a group write telegram to a group address (for values with less than 6 bit width)
-* groupresponse Send a GroupValue Response response message to a group address (for values with more than 6 bit width)
-* groupsresponse Send a GroupValue Response response message to a group address (for values with less than 6 bit width)
-* groupread Send a group read telegram to a group address. The result is not captured by this tool. It has to be monitored by a bus monitor. Can be used to refresh group cache.
-* groupreadresponses Send a group read telegram to a group address and display all response messages received within one second.
-* grouplisten Displays all received frames with a particular (destination) group address.
-* groupsocketlisten Displays all received frames for all (destination) group address.
-* mmaskver Read the mask version of a device
+* `busmonitor1 `Decoding bus monitor
+* `busmonitor2` Raw bus monitor
+* `vbusmonitor1 `Decoding vBusmonitor10
+* `vbusmonitor2 `Raw vBusmonitor
+* `progmodeon` Turn programming mode of a device on
+* `progmodeo `Turn programming mode of a device off
+* `progmodestatus `Return the state of the programming mode flag
+* `progmodetoggle `Toggle programming mode of a device
+* `readindividual `List all devices in programming mode
+* `writeaddress `Write an individual address to a device in programming mode
+* `groupwrite` Send a group write telegram to a group address (for values with more than 6 bit width)
+* **`groupswrite `**Send a group write telegram to a group address (for values with less than 6 bit width)
+* `groupresponse `Send a GroupValue Response response message to a group address (for values with more than 6 bit width)
+* `groupsresponse `Send a GroupValue Response response message to a group address (for values with less than 6 bit width)
+* `groupread `Send a group read telegram to a group address. The result is not captured by this tool. It has to be monitored by a bus monitor. Can be used to refresh group cache.
+* `groupreadresponses `Send a group read telegram to a group address and display all response messages received within one second.
+* `grouplisten `Displays all received frames with a particular (destination) group address.
+* `groupsocketlisten `Displays all received frames for all (destination) group address.
+* `mmaskver `Read the mask version of a device
 * `mpropscan` Return a list of all properties of a device
 * `mpropdesc` Return information about a property
 * `mpeitype` Return the current PEI type of a device
