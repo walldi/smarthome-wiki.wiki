@@ -52,15 +52,15 @@ Port 6720 ein zweites mal gebunden?
 `XKNXD_OPTS="-u /tmp/eib -b ip:"`
 
 The default options are `-u /tmp/eib -b ip:` which tell knxd to route between all of 
-* /tmp/eib (legacy socket (-u)) 
-* multicast client (-b ip:). 
+* `/tmp/eib` (legacy socket (`-u`)) 
+* multicast client (`-b ip:`). 
 
-The knxd.socket file also tells knxd to listen to 
-* /run/eib (socket activation via systemd) 
+The `knxd.socket` file also tells knxd to listen to 
+* `/run/eib` (socket activation via systemd) 
 * TCP port 6720 (socket activation via systemd)
 
 
-**DO NOT** use `"-u" / "-u /run/knx" or "-i" / "-i 6720"` here. Systemd already does that on behalf of knxd, via 'knx.socket'.
+**DO NOT** use `"-u" / "-u /run/knx" or "-i" / "-i 6720"` here. Systemd already does that on behalf of knxd, via 'knx.socket' .
 
 If you have KNX hardware on a serial port or USB, add the appropriate 
 `-b TYPE:…` option. 
@@ -72,9 +72,9 @@ If your KNX hardware is a KNX/IP gateway that doesn't do multicast, use
 `-b ipt:192.168.1.2`
  (or its DNS name) to talk to it.
 
-**KNX MUST NOT** have more than one path between any two devices. Thus, you need to make sure that the KNX/IP gateway does not route multicast before you use both `-S` and `-b ipt:`.
+**KNX MUST NOT** have more than one path between any two devices. Thus, you need to make sure that the KNX/IP gateway does not route multicast before you use both `-S` and `-b ipt:` .
 
-The default bus address of knxd is `0.0.1` . If that's in use in your KNX network (or if you run more than one knxd on your network), set a different address, for example `-e 7.0.99`.
+The default bus address of knxd is `0.0.1` . If that's in use in your KNX network (or if you run more than one knxd on your network), set a different address, for example `-e 7.0.99` .
 
 You should have a block of free addresses on your KNX bus which knxd can assign to clients: 
 `-E 7.0.100:28` will use `7.0.100` through `7.0.127`. If no such range is given, or if it's full, knxd uses its own address. That works, except when multiple clients talk to the same device.
