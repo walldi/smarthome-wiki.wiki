@@ -211,33 +211,33 @@ All connection oriented management programs (i.e. programs with a m as prefix in
 
 ### 10.2.7. Usage examples
 
-> turn the programming mode on on 1.3.1
-
+* turn the programming mode on on 1.3.1
 `progmodeon local:/tmp/eib 1.3.1`
 
-> get the mask version of of 1.3.1
+* get the mask version of of 1.3.1
 `mmaskver local:/tmp/eib 1.3.1`
 
-> write the address 1.3.1 to the device in programming mode
+* write the address 1.3.1 to the device in programming mode
 `writeaddress local:/tmp/eib 1.3.1`
 
-> run a bus Monitor
+* run a bus Monitor
 `busmonitor1 local:/tmp/eib`
 
-> run a vBusmonitor
+* run a vBusmonitor
 `vbusmonitor1 local:/tmp/eib`
 
-> send a group write telegram with value 1 to 0/1/1
+* send a group write telegram with value 1 to 0/1/1
 `groupswrite local:/tmp/eib 0/1/1 1`
 
-> send group write for values > 6 bits, here 0x01 0x02
+* send group write for values > 6 bits, here 0x01 0x02
 `groupwrite local:/tmp/eib 0/1/1 1 2`
 
-> read memory 0x100 (16 bytes) on 1.3.1
+* read memory 0x100 (16 bytes) on 1.3.1
     mread local:/tmp/eib 1.3.1 100 16
 
-> write 0x11 0x12 to 0x105 on 1.3.1
+* write 0x11 0x12 to 0x105 on 1.3.1
     mwrite local:/tmp/eib 1.3.1 105 11 12
+
 
 ### 10.2.8. eibd utilities
 
