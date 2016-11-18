@@ -3,6 +3,8 @@ mehrere Methoden, Logiken zu programmieren
 
 item eval/eval trigger  
   innerhalb der Item-Definition
+USZU
+  universelle Zeitplansteuerung; dynamisch konfigurierbar; zB durch VISU
 Scenes
   Szenen innerhalb spezieller Konfigurationsdateien speichern
 autoblind Plugin
