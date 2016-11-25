@@ -180,19 +180,22 @@ SEARCH, DESCRIPTION).
 `-T, --Tunnelling` enable EIBnet/IP Tunneling in the EIBnet/IP server
 
 Enabling this server prohibits the normal bus monitor mode (vBusmonitor is still
-working). All other eibd functions are not aected. Eibd does not provide the ability to
-use lter tables for routing. This means that telegram loops can easily occur when it is
+working). All other eibd functions are not affected. Eibd does not provide the ability to
+use filter tables for routing. This means that telegram loops can easily occur when it is
 used in parallel with another EIBnet/IP router on the same line.
 The EIBnet/IP server front end of eibd performs a kind of network address translation
 on individual addresses. In outgoing frames, 0.0.0 is replaced with the individual address
-of the bus access device. Likewise, incoming frames with the individual address of the bus access device as destination have this destination address replaced with 0.0.0.8 Also,
-0.0.0 is returned as the KNX individual address assigned to the Tunnelling connection
-in the connection response data block.
-Source addresses other than 0.0.0 can be used for outgoing frames, but incoming
-frames addressed to individual addresses other than that of the bus access device are
-suppressed.9 Therefore, 0.0.0 should be used as the local individual address by eibd-
-EIBnet/IP client applications. Tunneling clients which use the address returned in the
-connection response will do so automatically.
+of the bus access device. Likewise, incoming frames with the individual address of the bus access device as destination have this destination address replaced with 0.0.0.
+
+> 8 Also, 0.0.0 is returned as the KNX individual address assigned to the Tunnelling connection
+> in the connection response data block.
+> Source addresses other than 0.0.0 can be used for outgoing frames, but incoming
+> frames addressed to individual addresses other than that of the bus access device are
+> suppressed.
+
+> 9 Therefore, 0.0.0 should be used as the local individual address by eibd-
+> EIBnet/IP client applications. Tunneling clients which use the address returned in the
+> connection response will do so automatically.
 
 ### 10.2.6. Example programs
 
