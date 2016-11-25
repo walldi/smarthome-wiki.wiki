@@ -133,30 +133,41 @@ This operations fails if a busmonitor is currently active.
 * EIB Cache Disable, groupcachedisable Disable and clear the group cache.
 
 * EIB Cache Clear, groupcacheclear Clear all cached data
-EIB Cache Remove, groupcacheremove Clear cached data for a specic group address
-EIB Cache Read, groupcacheread Return the last telegram for a specic group address
 
-EIB Cache Read Sync, groupcachereadsync Return the last telegram for a specic
+* EIB Cache Remove, groupcacheremove Clear cached data for a specic group address
+
+* EIB Cache Read, groupcacheread Return the last telegram for a specific group address
+
+* EIB Cache Read Sync, groupcachereadsync Return the last telegram for a specific
 group address. If it is not found in the cache, a A GroupValue Read telegram is
-sent. If an answer is received within one second, it it cached and returned. If not,
+sent. If an answer is received within one second, it is cached and returned. If not,
 no further A GroupValue Read requests will be sent if this function is called again,
 until the cache is cleared for this address. This is done to prevent the application
 from being blocked unnecessarily.
+
 If your device is not sending updates correctly, you pass a non zero age parameter.
 If the cached value is older than age seconds, eibd will proceed for this request, as
 if no cache entry exists.
-Example usage:
-groupcacheenable local:/tmp/eib # or use -c command line option for eibd
-groupcachereadsync local:/tmp/eib 0/2/1 # Non existent group address
-Read failed: No such file or directory
-groupcachereadsync local:/tmp/eib 0/2/2 # Group address w/ 1 byte object
-Write from 3.2.3: C1
-10.2.5. EIBnet/IP server
-Eibd can also act as a simple EIBnet/IP server, which provides access to the specied
-back end.7 This function is enabled with the -S switch. If no multicast address is given,
-the default value is used. Note that any character following the -S is interpreted as
-IP address (or DNS name). The supported service protocols are enabled using other
-options (e.g. pass the parameter -TRDS to eibd to enable all functions).
+
+### Example usage:
+
+`groupcacheenable local:/tmp/eib # or use -c command line option for eibd`
+
+`groupcachereadsync local:/tmp/eib 0/2/1 # Non existent group address Read failed: No such file or directory`
+
+`groupcachereadsync local:/tmp/eib 0/2/2 # Group address w/ 1 byte object Write from 3.2.3: C1`
+
+
+## 10.2.5. EIBnet/IP server
+
+Eibd can also act as a simple EIBnet/IP server, which provides access to the specified
+back end.
+
+> 7 This function is enabled with the -S switch. If no multicast address is given,
+> the default value is used. Note that any character following the -S is interpreted as
+> IP address (or DNS name). The supported service protocols are enabled using other
+> options (e.g. pass the parameter -TRDS to eibd to enable all functions).
+
 The options are:
 
 `-D, --Discovery` enable the EIBnet/IP server to answer discovery and description requests(
